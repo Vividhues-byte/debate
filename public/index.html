@@ -104,7 +104,7 @@ textarea{width:100%;height:58px;resize:none;border:0;padding:4px 6px;font-size:1
 #starters{gap:6px}#starters button{min-height:36px;padding:3px 9px;font-size:15px;font-weight:600;border-width:2px}
 #mic[aria-pressed=true]{background:var(--red)}
 .tick{display:flex;gap:8px;align-items:center;min-height:36px;font-size:15px;font-weight:600}.tick input{width:20px;height:20px;accent-color:#000}
-#status{font-weight:600}#status:empty{display:none}
+#lang{font:inherit;font-size:15px;font-weight:600;min-height:36px;border:0;border-bottom:3px solid #000;background:#fff;color:#000}#status{font-weight:600;overflow-wrap:anywhere}#status:empty{display:none}
 
 @media(max-width:1080px){
  #topics{grid-template-columns:1fr 1fr}.art{grid-column:1/-1}
@@ -205,12 +205,14 @@ button{padding:7px 18px}#starters button{border-width:4px;border-image-width:8px
    <div id="build" hidden><label><span>I think</span><input id="b1" maxlength="600" placeholder="homework should go"></label><label><span>because</span><input id="b2" maxlength="600" placeholder="tired kids don’t learn"></label><label><span>For example,</span><input id="b3" maxlength="600" placeholder="my cousin works until 10"></label><div class="row"><button class="yes" type="button" id="built">Put it together</button><button type="button" id="unbuild">Cancel</button></div></div>
    <textarea id="box" maxlength="4000" aria-label="Your argument" placeholder="Answer one thing your rival said"></textarea>
    <div class="row"><div class="row grow" id="starters"></div>
+    <select id="lang" aria-label="Language you speak" hidden><option value="en-IN">English (India)</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="hi-IN">हिन्दी</option></select>
     <label class="tick"><input type="checkbox" id="facts" checked>Look up facts</label>
     <label class="tick" id="voicewrap"><input type="checkbox" id="voice">Read aloud</label>
    </div>
    <div class="row">
     <button id="send" class="dark">Argue</button>
     <button id="mic" type="button" aria-pressed="false" hidden>Speak</button>
+    <button id="unsay" type="button" hidden>Undo speech</button>
     <button id="builder" type="button">Build a point</button>
     <button id="help" type="button">Give me a hint</button>
     <button id="judge" type="button">Judge me</button>
@@ -252,7 +254,7 @@ const save=()=>store.set('debate',d);
 const rival=()=>RIVALS[d.level][0];
 const say=t=>$('status').textContent=t;
 const hint=t=>{$('hint').textContent=t;$('hint').hidden=!t;$('starters').hidden=!!t;log.scrollTop=log.scrollHeight};
-const setDraft=t=>{box.value=settled=t;store.set('draft',t)};
+const setDraft=t=>{box.value=settled=t;store.set('draft',t);$('unsay').hidden=true};
 
 const LEFT='left'; // the user left the debate while a request was running
 async function api(name,extra){
@@ -541,14 +543,31 @@ for(const s of ['I think ','because ','For example, ','You said that, but ']){
 let stopListening=async()=>{};
 const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(Rec){
-  const rec=new Rec(); rec.continuous=rec.interimResults=true; rec.lang=navigator.language; $('mic').hidden=false;
-  let ended=()=>{}, before='';
-  rec.onstart=()=>{listening=true;pose('figyou','talking');$('mic').textContent='Stop listening';$('mic').ariaPressed='true'};
-  rec.onresult=e=>{setDraft(before+(before&&!/\s$/.test(before)?' ':'')+[...e.results].map(r=>r[0].transcript).join('').trim())};
-  rec.onerror=e=>{if(e.error!=='no-speech'&&e.error!=='aborted')say(e.error==='not-allowed'?'The microphone is blocked. Allow it in your browser, or type instead.':'The microphone didn’t work. You can type instead.')};
-  rec.onend=()=>{listening=false;pose('figyou');$('mic').textContent='Speak';$('mic').ariaPressed='false';ended()};
+  // The microphone hears everything in the room, so unsure words stay out of the box and speech can be undone.
+  const rec=new Rec(); rec.continuous=rec.interimResults=true; $('mic').hidden=$('lang').hidden=false;
+  let ended=()=>{}, before='', unsure='';
+  const add=(a,b)=>[a.trim(),b.trim()].filter(Boolean).join(' ').replace(/ {2,}/g,' ');
+  $('lang').value=store.get('lang')||(/Calcutta|Kolkata/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)?'en-IN':navigator.language==='en-GB'?'en-GB':'en-US');
+  $('lang').onchange=()=>{store.set('lang',$('lang').value);if(listening)rec.stop()};
+  rec.onstart=()=>{listening=true;box.readOnly=true;pose('figyou','talking');$('mic').textContent='Stop listening';$('mic').ariaPressed='true';say('Listening. Pause any video or music first, and talk close to the microphone.')};
+  rec.onresult=e=>{
+    if(!d||!listening)return;
+    const said=final=>[...e.results].filter(r=>r.isFinal===final).map(r=>r[0].transcript).join(' ');
+    unsure=said(false); setDraft(add(before,said(true))); box.scrollTop=box.scrollHeight;
+    say(unsure.trim()?'Hearing: '+unsure.trim():'Listening…');
+  };
+  let problem='';
+  rec.onerror=e=>{problem={'no-speech':'I didn’t hear anything. Press Speak and try again.','not-allowed':'The microphone is blocked. Allow it in your browser, or type instead.',aborted:''}[e.error]??'The microphone didn’t work. You can type instead.'};
+  rec.onend=()=>{
+    if(d&&listening){
+      if(unsure)setDraft(add(box.value,unsure));
+      $('unsay').hidden=box.value===before; say(problem||(box.value===before?'':'Check the words before you press Argue. Wrong ones? Press Undo speech.'));
+    }
+    listening=box.readOnly=false; unsure=''; pose('figyou'); $('mic').textContent='Speak'; $('mic').ariaPressed='false'; ended(); ended=()=>{};
+  };
   stopListening=()=>new Promise(r=>{ended=r;rec.stop()});
-  $('mic').onclick=()=>{if(listening)return rec.stop();stopVoice();pose('figopp');say('');before=box.value;$('voice').checked=true;store.set('voice',true);try{rec.start()}catch{}};
+  $('mic').onclick=()=>{if(listening)return rec.stop();stopVoice();pose('figopp');showBuild(false);$('unsay').hidden=true;before=box.value;problem=unsure='';rec.lang=$('lang').value;$('voice').checked=true;store.set('voice',true);try{rec.start()}catch{}};
+  $('unsay').onclick=()=>{setDraft(before);say('');box.focus()};
 }
 setDraft(store.get('draft')||'');
 newGame(); draw();
