@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Other Side: debate practice</title>
+<meta name="description" content="Pick a topic, pick a side, and practise debating against a rival who always disagrees.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffc629' d='M0 0h16v32H0z'/%3E%3Cpath fill='%23ff8cc6' d='M16 0h16v32H16z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Covered+By+Your+Grace&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--pen:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath stroke-width='4' d='M3 6C30 3 52 8 78 5S108 4 118 6M115 2C117 34 112 60 115 84S113 110 116 118M118 115C90 112 66 118 42 114S14 117 2 114M5 118C3 88 8 62 5 40S7 14 4 3'/%3E%3Cpath stroke-width='1.6' d='M6 9C40 5 80 11 114 4M112 7C110 40 117 80 112 113M113 112C80 117 40 110 7 117M9 113C6 80 11 40 7 8'/%3E%3C/g%3E%3C/svg%3E");--scrib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23000' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' d='M4 9C70 3 180 4 294 7C210 8 110 11 38 16C120 12 200 14 262 19'/%3E%3C/svg%3E");--torn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20V9l22-3 17 5 31-7 24 6 19-4 33 8 21-9 28 3 26 5 18-7 35 4 22 6 29-8 24 3 31 5 17-6 27-3 32 8 23-5 25 3 20-7 33 6 24 2 19-5V20z'/%3E%3C/svg%3E");--hatch:repeating-linear-gradient(-52deg,#000 0 3px,transparent 3px 6px);--pink:#ff8cc6;--ink:#000;--you:#ffc629;--opp:#ff8cc6;--blue:#2536ff;--teal:#4fd6c4;--red:#ff5230;--paper:#fff;--line:3px solid #000;--gut:clamp(16px,4vw,64px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.55 "Instrument Sans",system-ui,sans-serif}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0;line-height:1.08;text-wrap:balance}
+p{margin:0}img{display:block}
+button,input,textarea{font:inherit;color:inherit}
+button{color:#000;min-height:46px;padding:9px 20px;border:var(--line);border-radius:0;background:var(--paper);font-weight:700;cursor:pointer}
+button:hover:not(:disabled){background:#000;color:#fff}
+button:disabled{opacity:.4;cursor:default}
+.yes{background:var(--you)}.no{background:var(--opp)}.dark{background:#000;color:#fff}.dark:hover:not(:disabled){background:var(--blue)}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+
+header{background:#000;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--gut)}
+header .big{font-size:26px}header a{color:inherit;font-weight:600;text-decoration:none;margin-left:24px;display:inline-block;padding:8px 0}header a:hover{text-decoration:underline}
+
+#hero{display:grid;grid-template-columns:1fr 1fr;height:clamp(400px,calc(100svh - 170px),820px);overflow:hidden}
+#hero div{position:relative;background:var(--you)}#hero div+div{background:var(--opp);border-left:var(--line)}
+#hero{position:relative}#hero div::before,.fig::before,.art::before,.rival i::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#000 34%,transparent 36%) 0 0/13px 13px;opacity:.16;mask-image:linear-gradient(transparent 25%,#000)}
+#vs{position:absolute;width:clamp(92px,13vw,190px);left:50%;top:46%;translate:-50% -50%;rotate:-9deg;z-index:2;animation:pop .45s .55s both cubic-bezier(.3,1.8,.5,1)}
+#hero img{animation:fromleft .6s both cubic-bezier(.2,.9,.3,1)}#hero div+div img{animation-name:fromright}
+@keyframes fromleft{from{margin-left:-60vw}}@keyframes fromright{from{margin-left:60vw}}@keyframes pop{from{scale:0}}
+#hero span{position:relative;display:block;text-align:center;font-size:min(8.6vw,24svh);line-height:1;padding-top:3.5svh;white-space:nowrap}
+#hero img{position:absolute;bottom:0;left:50%;height:min(76%,54vw);aspect-ratio:1;translate:-50% 6.1%}
+.flip{scale:-1 1}
+#pitch{background:#000;color:#fff;padding:22px var(--gut);display:flex;gap:16px 40px;align-items:center;justify-content:space-between}
+#pitch p{font-size:clamp(18px,2vw,24px);font-weight:600;line-height:1.35}
+#pitch a{flex:none;background:var(--you);color:#000;font-weight:700;padding:14px 28px;text-decoration:none}#pitch a:hover{background:var(--opp)}
+
+.band{padding:clamp(40px,6vw,88px) var(--gut)}
+.band h2{font-size:clamp(44px,7vw,96px)}
+.bar{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:28px}
+#topics{display:grid;grid-template-columns:repeat(3,1fr);border:var(--line);border-width:3px 0 0 3px}
+.topic,.art{border:var(--line);border-width:0 3px 3px 0;min-height:250px}
+.topic{padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:#fff}
+.topic:nth-child(odd),.art{background:var(--cat);color:var(--on)}
+.topic .big{font-size:clamp(26px,2.7vw,40px)}
+.topic div{display:flex;gap:10px}.topic button{flex:1;padding-inline:10px}.topic button:first-child:not(:hover){background:var(--you)}.topic button:last-child:not(:hover){background:#fff}
+.art{position:relative;overflow:hidden}.art .big{position:relative;padding:20px 24px;font-size:clamp(40px,4.6vw,68px);line-height:1}
+.art img{position:absolute;right:-4%;bottom:-6%;height:88%;aspect-ratio:1}
+#cats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}#cats button[aria-pressed=true]{background:#000;color:#fff}#cats #lucky{margin-left:auto}
+#rivals{background:#000;color:#fff}#rivals p{font-size:19px;margin-top:10px}
+#level{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2vw,24px);margin-top:28px}
+.rival{position:relative;display:block;cursor:pointer;color:#000}
+.rival input{position:absolute;opacity:0}
+.rival i{display:block;position:relative;overflow:hidden;aspect-ratio:1.15;background:#fff}
+.rival img{position:absolute;bottom:-6.1%;left:7%;width:86%;transition:translate .2s}.rival:hover img{translate:0 -3%}
+.rival b{display:block;background:#fff;padding:14px 18px 16px;font-weight:400;border-top:var(--line)}.rival strong{display:block;font:400 clamp(24px,3vw,42px)/1.1 Anton,Impact,sans-serif}
+.rival :checked~i,.rival :checked~b{background:var(--c)}.rival :checked~b{box-shadow:inset 0 -10px 0 var(--you)}
+.rival :focus-visible~i{outline:5px solid var(--you);outline-offset:4px}
+#ownband{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:end;padding-bottom:0;overflow:hidden}
+#ownband img{width:100%;max-width:520px;margin:-20px auto -4%}
+#ownband>div{align-self:center;padding-bottom:clamp(40px,6vw,88px)}
+#own{width:100%;background:#fff;color:#000;border:0;padding:18px 20px;font-size:20px;font-weight:600;margin:24px 0 14px}#own::placeholder{color:#444}
+#ownband button{color:#000}#ownband button:hover{color:#fff}
+#how{background:var(--you);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;padding-bottom:0;overflow:hidden}
+#how img{width:100%;align-self:end;margin-bottom:-6%}
+#how ol{list-style:none;margin:28px 0 clamp(40px,6vw,88px);padding:0;counter-reset:n}
+#how li{counter-increment:n;display:grid;grid-template-columns:64px 1fr;border-top:var(--line);padding:18px 0;font-size:19px}
+#how li::before{content:counter(n);font:400 52px/1 Anton,Impact,sans-serif;grid-row:span 2}#how li strong{font-size:22px}
+#past{list-style:none;margin:0;padding:0}#past li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:var(--line);overflow-wrap:anywhere;font-size:20px;font-weight:600}#past .big{font-size:32px}
+footer{background:#000;color:#fff;padding:28px var(--gut);font-size:15px}footer a{color:inherit}
+
+#debate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,820px) minmax(0,1fr);height:calc(100dvh - 70px)}
+.debating{overflow:hidden}
+.fig{position:relative;overflow:hidden;background:var(--you)}#figopp{background:var(--opp)}
+.fig .tag{position:absolute;top:24px;left:0;right:0;text-align:center;font-size:clamp(40px,6vw,92px);line-height:1}
+.fig img{position:absolute;bottom:0;left:50%;height:min(66%,36vw);aspect-ratio:1;translate:-50% 6.1%;transition:rotate .25s}
+#figyou img{left:46%}#figopp img{left:54%}
+.fig svg{position:absolute;width:74px;bottom:min(48%,27vw);right:10px;opacity:0;stroke:#000;stroke-width:9;fill:none}#figopp svg{right:auto;left:10px;scale:-1 1}
+.talking svg{opacity:1;animation:zap .35s steps(2) infinite}.talking img{animation:nod .5s infinite alternate ease-in-out}
+.thinking img{rotate:-5deg}.won svg{opacity:1}[data-level=easy]{--opp:var(--teal)}[data-level=hard]{--opp:var(--red)}
+@keyframes nod{to{translate:-50% 4.4%}}@keyframes zap{to{transform:scale(1.15) rotate(4deg)}}
+#mid{display:flex;flex-direction:column;border:solid #000;border-width:0 3px;background:#fff;min-height:0}
+#mid>div:first-child{padding:16px 24px;border-bottom:var(--line)}
+#motion{font-size:clamp(24px,3vw,38px);overflow-wrap:anywhere}#sides{font-weight:600}
+#log{flex:1;overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:18px;padding:22px 24px;scrollbar-width:thin;scrollbar-color:#000 transparent}
+.say{position:relative;max-width:86%;padding:14px 18px;border:var(--line);background:var(--you);align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px}
+.say.opp{background:var(--opp);align-self:flex-end}
+.say::after{content:"";position:absolute;left:18px;bottom:-15px;width:22px;height:15px;background:#000;clip-path:polygon(0 0,100% 0,0 100%)}.say.opp::after{left:auto;right:18px;clip-path:polygon(0 0,100% 0,100% 100%)}
+.hear{display:block;min-height:36px;margin-top:12px;padding:4px 14px;font-size:14px}.say nav{white-space:normal;margin-top:10px;font-size:15px}.say a{color:inherit;font-weight:600;margin-right:12px}
+.dots i{display:inline-block;width:12px;height:12px;margin:4px 6px 4px 0;background:#000;animation:hop .4s infinite alternate}.dots i:nth-child(2){animation-delay:.13s}.dots i:nth-child(3){animation-delay:.26s}
+@keyframes hop{to{transform:translateY(-6px)}}
+.card{border:var(--line);background:#fff;padding:24px}
+.card h2{font-size:clamp(40px,5vw,60px);margin-bottom:8px}.card h3{margin:22px 0 4px;font-size:19px}
+.score{display:grid;grid-template-columns:5.2em minmax(0,1fr) 3em;gap:4px 12px;align-items:center;margin-top:16px;font-weight:700}
+.score i{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.score i b{height:20px;border:2px solid #000;background:#fff}.score i b.on{background:#000}
+.score p{grid-column:1/-1;font-weight:400}.score span:last-of-type{text-align:right}
+form{border-top:var(--line);padding:14px 18px 16px;display:grid;gap:10px}
+#hint{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--you);border:var(--line);padding:12px 14px;max-height:30vh;overflow-y:auto}
+textarea{width:100%;height:58px;resize:none;border:0;padding:4px 6px;font-size:18px}textarea::placeholder{color:#555}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row .grow{margin-right:auto}
+#starters{gap:6px}#starters button{min-height:36px;padding:3px 9px;font-size:15px;font-weight:600;border-width:2px}
+#mic[aria-pressed=true]{background:var(--red)}
+.tick{display:flex;gap:8px;align-items:center;min-height:36px;font-size:15px;font-weight:600}.tick input{width:20px;height:20px;accent-color:#000}
+#status{font-weight:600}#status:empty{display:none}
+
+@media(max-width:1080px){
+ #topics{grid-template-columns:1fr 1fr}.art{grid-column:1/-1}
+ #debate{grid-template:112px minmax(0,1fr)/1fr 1fr}#mid{grid-column:1/-1;grid-row:2;border-width:3px 0 0}
+ .fig img{height:auto;width:170px;bottom:auto;top:-8px;translate:0 0;left:8px}#figyou img{left:8px}#figopp img{left:auto;right:8px}
+ .fig .tag{font-size:30px;text-align:right;top:14px;right:18px}#figopp .tag{text-align:left;left:18px}.fig svg{width:40px;bottom:16px;right:30px}#figopp svg{left:30px}
+ @keyframes nod{to{translate:0 6px}}
+}
+@media(max-width:640px){
+ header a{display:none}#hero{height:min(76svh,125vw)}#hero span{font-size:17vw;line-height:1.05;white-space:normal;padding-inline:4vw}#hero img{height:min(80%,64vw)}
+ #pitch{flex-direction:column;align-items:stretch;text-align:center}
+ #topics{grid-template-columns:1fr}.topic{min-height:180px}#cats #lucky{margin-left:0}.rival b{padding:8px 8px 14px}.rival b span{display:none}
+ #ownband,#how{grid-template-columns:1fr}#ownband img{order:2;max-width:320px;margin:-50px auto -4%}#ownband>div{padding:0}#how ol{margin-bottom:0}
+ #debate{grid-template-rows:84px minmax(0,1fr)}.fig img{width:128px}.fig .tag{font-size:24px}
+ #log{padding:18px 16px}form{padding:10px 12px}button{padding:8px 13px}
+ #starters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#starters button{flex:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){#vs{width:70px;top:57%}}
+@media(max-width:1080px){.fig svg{display:none}}
+
+/* drawn by hand */
+button,.topic,.art,.say,.card,#hint,#own,.rough{border:5px solid #000;border-image:var(--pen) 14/10px/2px stretch}
+button{padding:7px 18px}#starters button{border-width:4px;border-image-width:8px}
+.note{font:400 27px/1 "Covered By Your Grace","Segoe Print",cursive}
+.band{position:relative}.band h2{width:fit-content}
+.band h2::after{content:"";display:block;height:.24em;margin-top:.06em;background:var(--mark,var(--you));mask:var(--scrib) 0 0/100% 100% no-repeat}
+.band::after,#pitch::before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:-1px;height:15px;background:var(--next,#fff);mask:var(--torn) 0 0/600px 100% repeat-x;pointer-events:none}
+#pitch{position:relative}#pitch::before{bottom:auto;top:-14px;background:#000}
+.band .lead{font-size:clamp(19px,1.7vw,23px);max-width:36em;margin-top:16px}
+#hero .note{position:absolute;z-index:1;top:36%;left:2.2%;width:4.6em;padding:0;font-size:clamp(22px,2.1vw,32px);line-height:.95;text-align:left;rotate:-7deg;white-space:normal}
+#hero div+div .note{left:auto;right:1.6%;text-align:right;rotate:6deg}
+#hero .note svg{display:block;width:2em;margin-top:6px}#hero div+div .note svg{margin-left:auto;scale:-1 1}
+.pen{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#pitch a{border:0;rotate:-1.5deg;font-size:20px}
+.rival :checked~b::after{content:"picked!";position:absolute;top:10px;left:14px;rotate:-9deg;font:400 clamp(24px,2.6vw,38px)/1 "Covered By Your Grace","Segoe Print",cursive}
+.rival b span{display:block;margin-top:4px}
+#topics{border:0;gap:20px}.topic,.art{border:5px solid #000;border-image:var(--pen) 14/10px/2px stretch}
+.topic:nth-child(3n){rotate:.5deg}.topic:nth-child(3n+2){rotate:-.4deg}
+#own{padding:15px 18px}
+#slip{background:var(--teal);--mark:#fff;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px;overflow:hidden;padding-bottom:0}
+#slip>img{width:100%;max-width:470px;align-self:end;justify-self:center;margin-bottom:-3%}
+#game{background:#fff;padding:22px 26px 26px;margin:28px 0 clamp(48px,6vw,88px);min-height:340px}
+#game .big{font-size:clamp(28px,3vw,44px);margin:8px 0 20px}
+#game .row{align-items:stretch}#game .row button{flex:1 1 30%}#rivals,footer{margin-top:-1px;position:relative}#game .right,#game .right:disabled{background:var(--teal);opacity:1}#game .wrong,#game .wrong:disabled{background:var(--red);opacity:1}
+#game p+p{margin-top:8px}#game .next{margin-top:18px}
+#recipe{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px;grid-column:1/-1;padding-bottom:clamp(48px,6vw,88px)}
+#recipe .rough{background:#fff;padding:14px 18px 18px}#recipe .rough:nth-child(even){rotate:.7deg}#recipe .rough:nth-child(odd){rotate:-.6deg}
+#recipe strong{display:block;font:400 34px/1.1 Anton,Impact,sans-serif;margin-bottom:6px}#recipe .note{display:block;margin-top:10px;font-size:25px}
+#recipewrap{background:#fff;--mark:var(--red);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:0 32px;padding-bottom:0}#recipewrap>img{width:100%;max-width:420px;justify-self:end;margin-bottom:-36px}
+#book{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px 56px;margin-top:30px;align-items:start}
+#chart{width:100%;overflow:visible;display:block}#chart text{font:400 25px "Covered By Your Grace","Segoe Print",cursive;fill:#000}
+#stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 14px;list-style:none;margin:0;padding:0;text-align:center;font-size:15px;line-height:1.3}
+#stamps svg{display:block;width:100%;max-width:112px;margin:0 auto 6px}#stamps li:not(.got){color:#555}#stamps li:not(.got) svg{opacity:.32}#stamps .got svg{rotate:-8deg}#stamps strong{display:block;font-size:17px}
+#past .big{flex:none;white-space:nowrap}#past li{border:0;border-bottom:3px dashed #000}
+.score i b{height:22px}.score i b.on{background:var(--hatch)}
+.card .note{display:block;rotate:-2deg;margin-bottom:4px;font-size:30px}.card .row{margin-top:22px}
+#round{display:flex;align-items:center;gap:10px;font-weight:600}#round svg:has(path[d='']){display:none}#round svg{height:30px;width:46px;flex:none}
+#sides{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;align-items:center}
+#build{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center}#build label{display:contents;font-weight:600}
+#build input{border:0;border-bottom:3px solid #000;padding:6px 4px;width:100%;background:none}#build .row{grid-column:1/-1}
+@media(max-width:1080px){#hero .note{display:none}#recipe{grid-template-columns:1fr 1fr}#book{grid-template-columns:1fr}#slip{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+@media(max-width:640px){button{padding:6px 11px}#slip,#recipewrap{grid-template-columns:1fr}#slip>img{max-width:260px;margin-top:-50px}#recipewrap>img{display:none}#recipe{gap:14px}#recipe .rough{padding:10px 12px 14px}
+ #game{padding:16px}#game .row button{flex-basis:100%}.rival :checked~b::after{top:4px;left:6px}#mid>div:first-child{padding:10px 16px}#round svg{height:24px}#sides span{font-size:15px}#build{gap:4px 10px}.topic,.topic:nth-child(n){rotate:none}.fig img{width:108px}#figyou img{left:0}#figopp img{right:-4px}#figyou .tag{right:12px}#figopp .tag{left:12px}}
+</style>
+</head>
+<body>
+<header><div class="big">The Other Side</div><nav id="links"><a href="#pick">Topics</a><a href="#slip">Warm up</a><a href="#how">How it works</a></nav><button id="fresh" type="button" hidden>Leave debate</button></header>
+<main id="home">
+ <h1 id="hero" aria-label="You say yes. They say no."><div><span>You say yes.</span><span class="note">you, about to win one<svg class="pen" viewBox="0 0 70 50" aria-hidden="true"><path d="M6 6c4 22 20 34 54 34M46 28l15 12-17 8"/></svg></span><img src="/art/kiddo.svg" alt=""></div><div><span>They say no.</span><span class="note">always says no<svg class="pen" viewBox="0 0 70 50" aria-hidden="true"><path d="M6 6c4 22 20 34 54 34M46 28l15 12-17 8"/></svg></span><img class="flip" src="/art/rogue.svg" alt=""></div><svg id="vs" viewBox="0 0 200 200"><polygon points="196,100 168,116 186,142 155,144 160,175 130,163 121,194 100,170 79,194 70,163 40,175 45,144 14,142 32,116 4,100 32,84 14,58 45,56 40,25 70,37 79,6 100,30 121,6 130,37 160,25 155,56 186,58 168,84" fill="#fff" stroke="#000" stroke-width="7" stroke-linejoin="round"/><text x="100" y="124" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="68">VS</text></svg></h1>
+ <div id="pitch"><p>Never debated before? Good. Pick a side, say what you think, and get better by arguing back.</p><a href="#rivals">Start debating</a></div>
+ <section class="band" id="rivals"><h2>Choose your rival</h2><p class="lead">They all disagree with you. Some are nicer about it.</p>
+  <div id="level" role="radiogroup" aria-label="Choose your rival"><label class="rival" style="--c:var(--teal)"><input type="radio" name="level" value="easy" checked><i><img class="flip" src="/art/astro.svg" alt=""></i><b><strong>Rookie</strong><span>Easy. Keeps it short and leaves you openings. Start here.</span></b></label><label class="rival" style="--c:var(--pink)"><input type="radio" name="level" value="medium"><i><img class="flip" src="/art/rogue.svg" alt=""></i><b><strong>Rebel</strong><span>Medium. Quick, cheeky and hard to pin down.</span></b></label><label class="rival" style="--c:var(--red)"><input type="radio" name="level" value="hard"><i><img class="flip" src="/art/pilot.svg" alt=""></i><b><strong>Ace</strong><span>Hard. Finds your weakest line and goes straight for it.</span></b></label></div></section>
+ <section class="band" id="pick" style="--mark:var(--red);--next:var(--blue)"><div class="bar"><div><h2>Pick a fight</h2><p class="lead">Agree or disagree. Either side can win, so choose the one that’s fun.</p></div></div>
+  <div id="cats"></div>
+  <div id="topics"></div>
+ </section>
+ <section class="band" id="ownband" style="--next:var(--teal)"><img src="/art/bueno.svg" alt=""><div><h2>Got your own topic?</h2><p class="lead">Settle the thing you and your friends never agree on.</p><input id="own" maxlength="300" aria-label="Your own topic" placeholder="Pineapple belongs on pizza"><div class="row"><button class="yes" type="button" data-side="agree">I agree with it</button><button class="no" type="button" data-side="disagree">I disagree with it</button></div></div></section>
+ <section class="band" id="slip" style="--next:var(--you)"><div><h2>Spot the slip</h2><p class="lead">Five bad arguments. Say what’s wrong with each one, and you’ll start catching them in real debates.</p><div id="game" class="rough" role="group" aria-label="Spot the slip game" aria-live="polite"></div></div><img src="/art/whoa.svg" alt=""></section>
+ <section class="band" id="how" style="--mark:#fff"><div><h2>How a match goes</h2><ol>
+  <li><strong>Your rival speaks first.</strong><span>So you always have something to answer.</span></li>
+  <li><strong>You argue back for four rounds.</strong><span>Answer one thing they said. Stuck? Build a point step by step, or ask for a hint.</span></li>
+  <li><strong>The judge scores you out of 40.</strong><span>You see which words worked, which didn’t, and one thing to practise.</span></li>
+  <li><strong>Swap sides and go again.</strong><span>Arguing for the other side is the fastest way to get good.</span></li></ol></div><img src="/art/growth.svg" alt=""></section>
+ <section class="band" id="recipewrap"><div><h2>What to say</h2><p class="lead">Every good point has the same four parts. Say them in this order and you’ll sound like you’ve done this before.</p></div><img src="/art/experiments.svg" alt=""><div id="recipe"><div class="rough"><strong>Point</strong>Say what you think in one sentence.<span class="note">“Homework should go.”</span></div><div class="rough"><strong>Because</strong>Give the reason behind it.<span class="note">“Because tired kids don’t learn.”</span></div><div class="rough"><strong>Example</strong>Show it happening to somebody.<span class="note">“My cousin works until 10.”</span></div><div class="rough"><strong>So</strong>Say why it matters.<span class="note">“So it hurts more than it helps.”</span></div></div></section>
+ <section class="band" id="pastwrap" style="--mark:var(--opp);--next:#000"><h2>Your sketchbook</h2><p class="lead" id="tip"></p>
+  <div id="book"><div><svg id="chart" viewBox="0 0 640 300" role="img"></svg><ul id="past"></ul></div><ul id="stamps"></ul></div></section>
+ <footer>Characters hand-drawn by Pablo Stanley, from <a href="https://www.transhumans.xyz/" target="_blank" rel="noopener">Transhumans</a>.</footer>
+</main>
+<main id="debate" hidden>
+ <div class="fig" id="figyou" aria-hidden="true"><div class="tag big"></div><img src="/art/kiddo.svg" alt=""><svg viewBox="0 0 90 100"><path d="M8 28L72 8M10 52h72M8 76l64 18"/></svg></div>
+ <section id="mid">
+  <div><h2 id="motion"></h2><div id="sides"><span></span><div id="round"><svg class="pen" viewBox="0 0 74 48" aria-hidden="true"></svg><span></span></div></div></div>
+  <div id="log" role="region" aria-label="Debate" aria-live="polite" tabindex="0"></div>
+  <form id="form">
+   <p id="status" role="status"></p>
+   <div id="hint" role="status" hidden></div>
+   <div id="build" hidden><label><span>I think</span><input id="b1" maxlength="600" placeholder="homework should go"></label><label><span>because</span><input id="b2" maxlength="600" placeholder="tired kids don’t learn"></label><label><span>For example,</span><input id="b3" maxlength="600" placeholder="my cousin works until 10"></label><div class="row"><button class="yes" type="button" id="built">Put it together</button><button type="button" id="unbuild">Cancel</button></div></div>
+   <textarea id="box" maxlength="4000" aria-label="Your argument" placeholder="Answer one thing your rival said"></textarea>
+   <div class="row"><div class="row grow" id="starters"></div>
+    <label class="tick"><input type="checkbox" id="facts" checked>Look up facts</label>
+    <label class="tick" id="voicewrap"><input type="checkbox" id="voice">Read aloud</label>
+   </div>
+   <div class="row">
+    <button id="send" class="dark">Argue</button>
+    <button id="mic" type="button" aria-pressed="false" hidden>Speak</button>
+    <button id="builder" type="button">Build a point</button>
+    <button id="help" type="button">Give me a hint</button>
+    <button id="judge" type="button">Judge me</button>
+    <button id="retry" type="button" hidden>Try again</button>
+   </div>
+  </form>
+ </section>
+ <div class="fig" id="figopp" aria-hidden="true"><div class="tag big"></div><img class="flip" src="/art/astro.svg" alt=""><svg viewBox="0 0 90 100"><path d="M8 28L72 8M10 52h72M8 76l64 18"/></svg></div>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id), box=$('box'), log=$('log');
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+function el(tag,text,parent,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
+
+const pose=(id,p)=>{const f=$(id);f.classList.remove('talking','thinking','won');if(p)f.classList.add(p)};
+const plate=(id,t)=>$(id).querySelector('.tag').textContent=t;
+
+const RIVALS={easy:['Rookie','astro'],medium:['Rebel','rogue'],hard:['Ace','pilot']};
+const CATS={
+School:['late','#ffc629','#000',['Homework should be banned.','Phones should be allowed in class.','Exams are a bad way to test students.','School should start later in the morning.','School uniforms are a good idea.','Everyone should learn to cook at school.','Students should grade their teachers.','Schools should teach how to manage money.']],
+Tech:['roboto','#2536ff','#fff',['Social media does more harm than good.','AI will create more jobs than it destroys.','Children under 16 should not have smartphones.','Using AI for schoolwork is cheating.','Robots should look after elderly people.','Online friends are real friends.','Self-driving cars should replace human drivers.','We rely on technology too much.']],
+Life:['groceries','#4fd6c4','#000',['Money can buy happiness.','Living in a city is better than a village.','Everyone should work four days a week.','Failure teaches more than success.','It is better to rent a home than buy one.','You should always tell the truth.','Waking up early makes you more successful.','A job you love beats a job that pays well.']],
+Society:['entertainment','#ff5230','#000',['Zoos should be closed.','Voting should be compulsory.','Public transport should be free.','Celebrities have a duty to be role models.','Plastic bags should be banned everywhere.','People should be allowed to vote at 16.','Rich countries should take in more refugees.','Advertising to children should be illegal.']],
+Fun:['chaotic','#ff8cc6','#000',['Cats make better pets than dogs.','Books are better than movies.','Pineapple belongs on pizza.','Video games are a sport.','Summer is better than winter.','Cricket is more exciting than football.','Tea is better than coffee.','Superheroes would make the world worse.']],
+'Big ideas':['reflecting','#ffa033','#000',['Humans are naturally good.','We should try to live on Mars.','Free will is an illusion.','Animals should have the same rights as people.','It is better to be feared than loved.','Art matters as much as science.','The world is getting better.','Living forever would be a curse.']]};
+const SKILLS=['logic','evidence','rebuttal','clarity'];
+const total=v=>SKILLS.reduce((n,k)=>n+v.scores[k].score,0);
+const ERRORS={
+  no_key:'The site needs its free Gemini key. Paste it into the .env file, save, then try again.',
+  bad_key:'Google didn’t accept the Gemini key. Check the key in the .env file, then restart the site.',
+  busy:'The free Gemini limit has been reached for now. Wait a minute, then try again.',
+  offline:'The site’s server isn’t running. Open start.bat, then try again.'};
+
+let d=store.get('debate'), busy=false, cat='School', listening=false, settled='';
+const talk=()=>d.turns.filter(t=>t.who!=='judge');
+const save=()=>store.set('debate',d);
+const rival=()=>RIVALS[d.level][0];
+const say=t=>$('status').textContent=t;
+const hint=t=>{$('hint').textContent=t;$('hint').hidden=!t;$('starters').hidden=!!t;log.scrollTop=log.scrollHeight};
+const setDraft=t=>{box.value=settled=t;store.set('draft',t)};
+
+const LEFT='left'; // the user left the debate while a request was running
+async function api(name,extra){
+  let r; const mine=d, {topic,side,level}=d;
+  try{r=await fetch('/api/'+name,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({topic,side,level,turns:talk().map(({who,text})=>({who,text})),...extra})})}
+  catch{throw{code:'offline'}}
+  const body=await r.json().catch(()=>({}));
+  if(d!==mine)throw{code:LEFT};
+  if(!r.ok)throw body;
+  return body;
+}
+
+function drawTurn(t){
+  if(t.who==='judge')return drawVerdict(t.v);
+  const b=el('div',t.text,log,'say '+t.who);
+  if(t.sources?.length){
+    const n=el('nav','Source: ',b);
+    for(const s of t.sources)if(/^https:\/\//.test(s.url)){const a=el('a',s.title+' (Wikipedia)',n);a.href=s.url;a.target='_blank';a.rel='noopener'}
+  }
+  if(t.who==='opp'){const h=el('button','Listen',b,'hear');h.type='button';h.onclick=()=>{const again=speaking===t.text;stopVoice();if(!again)hear(t.text)}}
+}
+function drawVerdict(v){
+  const c=el('div','',log,'card'); el('span','The judge says',c,'note');
+  el('h2',{you:'You’re winning!',opponent:rival()+' is ahead'}[v.winner]||'Too close to call',c);
+  c.style.background={you:'var(--you)',opponent:'var(--opp)'}[v.winner]||'#fff';
+  el('p',`${total(v)} out of 40. ${v.reason}`,c);
+  for(const k of SKILLS){
+    const {score,why}=v.scores[k], row=el('div','',c,'score');
+    el('span',k[0].toUpperCase()+k.slice(1),row); const bar=el('i','',row); for(let i=0;i<10;i++)el('b','',bar,i<score?'on':'');
+    el('span',score+'/10',row); el('p',why,row);
+  }
+  if(v.fallacies.length){el('h3','Slips in your reasoning',c);for(const f of v.fallacies)el('p',`${f.name}: “${f.quote}” ${f.why}`,c)}
+  if(v.better){el('h3','A stronger way to say it',c);el('p',v.better,c)}
+  if(v.next){el('h3','Practise next',c);el('p',v.next,c)}
+  const again=el('div','',c,'row'), {topic,side,level}=d;
+  const b=(label,job,cls)=>{const x=el('button',label,again,cls);x.type='button';x.onclick=()=>{if(!busy)job()}};
+  b('Swap sides',()=>{stopVoice();start(topic,side==='agree'?'disagree':'agree',level,true)},'yes');
+  b('Save this debate',saveDebate);
+}
+function buttons(){
+  const ready=!!d&&!busy&&talk().length>0;
+  $('send').disabled=$('help').disabled=$('mic').disabled=!ready;
+  $('builder').disabled=!ready; $('judge').classList.toggle('yes',!!d&&rounds()>=ROUNDS);
+  $('judge').disabled=!ready||d.turns.at(-1).who!=='opp'||talk().length<3;
+  $('retry').hidden=!d||busy||talk().length>0;
+}
+const ROUNDS=4, rounds=()=>d.turns.filter(t=>t.who==='you').length;
+function drawRound(){
+  const n=rounds(), marks=['M10 6c2 12-2 24 1 36','M24 5c-2 13 2 25 0 37','M38 7c1 11-2 23 1 35','M52 5c-2 12 2 26-1 37'];
+  $('round').firstChild.innerHTML=`<path d="${marks.slice(0,n).join('')}${n>4?'M3 34C22 26 42 20 62 12':''}"/>`;
+  $('round').lastChild.textContent=n<ROUNDS?`Round ${n+1} of ${ROUNDS}`:'Four rounds done. Call the judge!';
+}
+
+// ---- sketchbook: scores and stamps, kept in this browser only
+const LEARN={logic:'Work on logic: say “because” after every claim.',evidence:'Work on evidence: add one real example to each point.',rebuttal:'Work on rebuttal: answer their question before you make your own point.',clarity:'Work on clarity: one idea per sentence, short words.'};
+function record(v){
+  d.id||=Date.now();
+  const {id,topic,side,level,swap}=d, skills=Object.fromEntries(SKILLS.map(k=>[k,v.scores[k].score]));
+  store.set('past',[...(store.get('past')||[]).filter(p=>p.id!==id),{id,topic,side,level,swap:!!swap,winner:v.winner,score:total(v),skills}].slice(-50));
+}
+const STAMPS=[
+  ['First fight','Finish a debate',p=>p.length>0,'M30 62l14-34 12 22 14-26'],
+  ['Winner','Beat any rival',p=>p.some(x=>x.winner==='you'),'M50 22l8 18 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2z'],
+  ['Thirty up','Score 30 or more',p=>p.some(x=>x.score>=30),'M30 32c16-10 22 8 6 14 20 0 16 24-6 18M64 30c-14 4-12 38 2 36s14-38-2-36'],
+  ['Both sides','Swap sides once',p=>p.some(x=>x.swap),'M26 40h44l-12-12M74 60H30l12 12'],
+  ['Sharp eye','Get 5 of 5 in the warm-up',()=>store.get('slip')===5,'M20 50c18-26 42-26 60 0-18 26-42 26-60 0M50 41c12 0 12 18 0 18s-12-18 0-18'],
+  ['Ace beaten','Beat Ace',p=>p.some(x=>x.winner==='you'&&x.level==='hard'),'M26 66l-2-32 14 14 12-22 12 22 14-14-2 32z']];
+// two shaky strokes instead of one straight one
+const shaky=(x,y,X,Y)=>{const j=()=>Math.random()*5-2.5;return [0,1].map(()=>`M${x+j()/2} ${y+j()/2}Q${(x+X)/2+j()*1.6} ${(y+Y)/2+j()*1.6} ${X+j()/2} ${Y+j()/2}`).join('')};
+function drawBook(){
+  const past=store.get('past')||[], last=past.slice(-8), chart=$('chart'), best=Math.max(0,...past.map(p=>p.score));
+  const skilled=past.filter(p=>p.skills).slice(-5), sum=k=>skilled.reduce((n,p)=>n+p.skills[k],0);
+  $('tip').textContent=!past.length?'Nothing here yet. Finish a debate and your first score goes on the page.':
+    `Best so far: ${best} out of 40. `+(skilled.length?LEARN[SKILLS.toSorted((a,b)=>sum(a)-sum(b))[0]]:'');
+  const y=v=>262-v*6, x=i=>last.length<2?330:80+i*(520/(last.length-1));
+  chart.setAttribute('aria-label',last.length?'Your last scores out of 40: '+last.map(p=>p.score).join(', '):'An empty score chart');
+  chart.innerHTML=`<g class="pen" stroke-width="3"><path d="${shaky(46,8,46,264)}${shaky(44,262,632,262)}"/><path stroke-width="2" stroke-dasharray="3 12" d="M50 ${y(20)}H630M50 ${y(40)}H630"/></g>
+    <text x="6" y="${y(40)+8}">40</text><text x="6" y="${y(20)+8}">20</text>`+
+    (last.length?`<path class="pen" d="${last.slice(1).map((p,i)=>shaky(x(i),y(last[i].score),x(i+1),y(p.score))).join('')}"/>`+last.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.score)}" r="9" fill="#ff8cc6" stroke="#000" stroke-width="4"/><text text-anchor="middle" x="${x(i)}" y="${y(p.score)-18}">${+p.score}</text>`).join('')
+    :'<text x="150" y="172">your line starts here</text><path class="pen" stroke-width="4" d="M142 168c-30 8-52 34-70 74M66 220l5 24 20-14"/>');
+  $('past').replaceChildren();
+  for(const p of past.slice(-4).reverse()){const li=el('li','',$('past'));el('span',p.topic,li);el('span',p.score+'/40',li,'big')}
+  $('stamps').replaceChildren();
+  for(const [name,how,won,path] of STAMPS){
+    const got=won(past), li=el('li','',$('stamps'),got?'got':'');
+    li.innerHTML=`<svg class="pen" viewBox="0 0 100 100" aria-hidden="true"><path fill="${got?'#ffc629':'none'}" d="M50 5C78 3 97 24 95 51S76 97 48 95 4 76 5 48 24 6 54 6"/><path d="${path}"/></svg>`;
+    el('strong',name,li); el('span',got?'Got it!':how,li);
+  }
+}
+function saveDebate(){
+  const v=d.turns.findLast(t=>t.who==='judge')?.v;
+  const text=[d.topic,`You ${d.side==='agree'?'agreed':'disagreed'}. Your rival was ${rival()}.`,...talk().map(t=>(t.who==='you'?'You':rival())+': '+t.text),
+    ...(v?[`Judge: ${total(v)}/40. ${v.reason}`,`Practise next: ${v.next}`]:[])].join('\r\n\r\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/plain'})); a.download='debate.txt'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+// ---- warm-up game: [bad argument, right answer, two wrong ones, what to say back]
+const SLIPS=[
+  ['Everyone in my class thinks so, so it must be true.','Following the crowd','Attacking the person','Only two choices','Lots of people can be wrong together. Ask what the reason is.'],
+  ['You failed maths. Why should we listen to you about school?','Attacking the person','Following the crowd','Going in circles','It goes after the speaker, not the point. Say: “That’s about me. What about my argument?”'],
+  ['If we allow phones at lunch, soon nobody will study at all.','Slippery slope','Attacking the person','It’s always been so','It jumps from one small step to disaster. Ask how each step leads to the next.'],
+  ['My uncle smoked and lived to 95, so smoking is fine.','One story as proof','Twisting your words','Only two choices','One lucky case doesn’t cancel all the others. Ask what happens to most people.'],
+  ['Either we ban all cars or the planet dies.','Only two choices','One story as proof','Wrong expert','There are options in between. Name one, and the argument falls apart.'],
+  ['You want less homework? So you want children to learn nothing.','Twisting your words','Following the crowd','You did it too','They changed what you said. Say: “I said less, not none.”'],
+  ['This is the best phone because no phone is better.','Going in circles','Slippery slope','Attacking the person','The reason is just the claim again. Ask what makes it better.'],
+  ['I wore my lucky socks and we won. The socks work!','Mistaking the cause','Twisting your words','Only two choices','One thing came after another. That doesn’t mean it made it happen.'],
+  ['A famous actor drinks this tea, so it must be healthy.','Wrong expert','Slippery slope','You did it too','Fame isn’t medical knowledge. Ask what a doctor would say.'],
+  ['Nobody can prove ghosts aren’t real, so they are.','No proof, so it’s true','Attacking the person','Only two choices','The person making the claim has to back it up, not you.'],
+  ['We’ve always done it this way, so it’s the right way.','It’s always been so','Twisting your words','Attacking the person','Old isn’t the same as good. Ask if it still works today.'],
+  ['Yes, I was late. But you were late last week!','You did it too','Slippery slope','Wrong expert','It dodges the point. Two people being late doesn’t make it fine.']];
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+let slips=[], at=0, caught=0;
+function newGame(){slips=shuffle(SLIPS).slice(0,5); at=caught=0; drawSlip()}
+function drawSlip(){
+  const g=$('game'); g.replaceChildren();
+  if(at===slips.length){
+    if(caught>(store.get('slip')||0)){store.set('slip',caught);drawBook()}
+    el('span',caught===5?'Nothing gets past you':caught>2?'Good eye':'They got you this time',g,'note'); el('p',`${caught} out of 5`,g,'big');
+    el('p',caught===5?'That’s the Sharp eye stamp in your sketchbook. Now try it on a real rival.':'Go again. The questions change each time.',g);
+    const b=el('button','Play again',g,'yes next'); b.type='button'; b.onclick=()=>{newGame();$('game').querySelector('button').focus()}; return b.focus({preventScroll:true});
+  }
+  const [line,right,w1,w2,why]=slips[at];
+  el('span',`${at+1} of 5. What’s wrong here?`,g,'note'); el('p',`“${line}”`,g,'big'); const row=el('div','',g,'row');
+  for(const name of shuffle([right,w1,w2])){
+    const b=el('button',name,row); b.type='button';
+    b.onclick=()=>{
+      for(const x of row.children){x.disabled=true;if(x.textContent===right)x.className='right'}
+      if(name===right)caught++; else b.className='wrong';
+      el('p',(name===right?'Yes. ':`Not quite. It’s “${right}”. `)+why,g).style.marginTop='18px';
+      const n=el('button',at<4?'Next one':'See my score',g,'dark next'); n.type='button'; n.onclick=()=>{at++;drawSlip();if(at<5)$('game').querySelector('button').focus({preventScroll:true})}; n.focus({preventScroll:true});
+    };
+  }
+}
+
+// ---- point builder
+function showBuild(on){$('build').hidden=!on;box.hidden=on;$('starters').hidden=on||!$('hint').hidden;if(on)$('b1').focus()}
+$('builder').onclick=()=>showBuild($('build').hidden);
+$('unbuild').onclick=()=>{showBuild(false);box.focus()};
+$('built').onclick=()=>{
+  const [p,b,e]=['b1','b2','b3'].map(i=>$(i).value.trim().replace(/[.!,]+$/,''));
+  if(!p){$('b1').focus();return}
+  const text=`I think ${p}${b?' because '+b:''}.${e?` For example, ${e}.`:''}`;
+  setDraft((box.value.trim()?box.value.trim()+' ':'')+text); for(const i of ['b1','b2','b3'])$(i).value=''; showBuild(false); box.focus();
+};
+$('build').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('input')&&!e.isComposing){e.preventDefault();const next={b1:'b2',b2:'b3'}[e.target.id];next?$(next).focus():$('built').click()}};
+function drawTopics(){
+  const [art,color,on,list]=CATS[cat], box=$('topics'); box.style.setProperty('--cat',color); box.style.setProperty('--on',on);
+  for(const b of $('cats').querySelectorAll('[aria-pressed]'))b.ariaPressed=String(b.textContent===cat);
+  box.replaceChildren();
+  const a=el('div','',box,'art'); el('div',cat,a,'big'); const i=el('img','',a); i.alt=''; i.src=`/art/${art}.svg`;
+  for(const topic of list){
+    const tile=el('div','',box,'topic'); el('h3',topic,tile,'big').style.margin=0; const b=el('div','',tile);
+    for(const [side,label] of [['agree','Agree'],['disagree','Disagree']]){const x=el('button',label,b);x.type='button';x.setAttribute('aria-label',`${label}: ${topic}`);x.onclick=()=>start(topic,side)}
+  }
+}
+function draw(){
+  document.body.classList.toggle('debating',!!d);
+  $('home').hidden=$('links').hidden=!!d; $('debate').hidden=$('fresh').hidden=!d;
+  log.replaceChildren(); pose('figyou'); pose('figopp');
+  if(d){
+    $('motion').textContent=d.topic; $('sides').firstChild.textContent=d.side==='agree'?`You agree. ${rival()} disagrees.`:`You disagree. ${rival()} agrees.`;
+    drawRound(); document.body.dataset.level=d.level; $('figopp').querySelector('img').src=`/art/${RIVALS[d.level][1]}.svg`;
+    d.turns.forEach(drawTurn);
+    const v=d.turns.at(-1)?.who==='judge'&&d.turns.at(-1).v;
+    if(v)pose(v.winner==='opponent'?'figopp':'figyou',v.winner==='close'?'':'won');
+    plate('figyou',v?total(v)+'/40':'You');
+    if(v)log.lastElementChild.scrollIntoView({block:'start'}); else log.scrollTop=log.scrollHeight;
+  }else{
+    plate('figyou','You');
+    delete document.body.dataset.level; drawTopics();
+    drawBook();
+  }
+  plate('figopp',d?rival():''); buttons();
+}
+// Runs one request with the rival thinking; returns an error message, or '' when it worked.
+async function work(message,job,other){
+  const mine=d; busy=true; buttons(); say(message); stopVoice(); pose('figopp','thinking');
+  let problem='';
+  try{await job()}catch(e){if(d!==mine)return LEFT;console.error(e);problem=ERRORS[e?.code]||other}
+  if(d!==mine)return LEFT;
+  busy=false; pose('figopp'); return problem;
+}
+async function rivalReply(other){
+  const dots=el('div','',log,'say opp dots'); dots.setAttribute('aria-label','Your rival is thinking'); for(let i=0;i<3;i++)el('i','',dots); log.scrollTop=log.scrollHeight;
+  let said=''; const mine=d, slow=setTimeout(()=>d===mine&&say(`${rival()} is taking a moment. Google is busy right now.`),7000);
+  const problem=await work('',async()=>{const r=await api('reply',{facts:$('facts').checked});d.turns.push({who:'opp',...r});said=r.text},other);
+  clearTimeout(slow);
+  return {problem,said};
+}
+let mouthTimer, speaking=null, player=null;
+function speakUp(text){
+  if($('voice').checked)return hear(text);
+  pose('figopp','talking'); mouthTimer=setTimeout(()=>pose('figopp'),Math.min(6000,text.length*30));
+}
+function hearLabels(){for(const h of log.querySelectorAll('.hear'))h.textContent=h.parentNode.firstChild.data===speaking?'Stop':'Listen'}
+// Microsoft Edge comes with free natural voices ("Online (Natural)"); other browsers only have basic ones.
+const VOICES={easy:'Ava',medium:'Andrew',hard:'Ryan'};
+const voicesFor=lang=>(window.speechSynthesis?.getVoices()||[]).filter(v=>v.lang.startsWith(lang));
+voicesFor(''); // starts loading them; they arrive in batches, basic ones last
+const inEdge=navigator.userAgent.includes('Edg/'), natural=v=>v.name.includes('Natural');
+async function hear(text){
+  stopVoice(); speaking=text; hearLabels(); say(`${rival()} is about to speak…`);
+  const lang=/[\u0900-\u097f]/.test(text)?'hi':'en', id=player={};
+  for(let i=0;i<20&&!voicesFor(lang).some(v=>!inEdge||natural(v));i++)await new Promise(r=>setTimeout(r,250));
+  if(player!==id)return;
+  const nice=voicesFor(lang).filter(natural), best=nice.find(v=>v.name.includes(VOICES[d.level]))||nice[0];
+  talkWith([...(best?[()=>best,()=>best]:[]),()=>voicesFor(lang).find(v=>!natural(v))],text);
+}
+// The first voice that starts talking wins, so a voice that fails or hangs does not leave a silence.
+function talkWith([pick,...rest],text){
+  clearTimeout(mouthTimer); const voice=pick?.();
+  if(!voice){stopVoice();return say('The voice didn’t start. Press Listen to try again'+(inEdge?'.':', or open this site in Microsoft Edge.'))}
+  const u=player=new SpeechSynthesisUtterance(text); u.voice=voice; u.lang=voice.lang;
+  const next=()=>{if(player!==u)return; player=null; speechSynthesis.cancel(); talkWith(rest,text)};
+  mouthTimer=setTimeout(next,10000);
+  u.onstart=()=>{if(player!==u)return; clearTimeout(mouthTimer); pose('figopp','talking');
+    say(natural(voice)?'':'This is a basic computer voice. '+(inEdge?'The natural one isn’t answering; check your internet.':'For a natural one, open this site in Microsoft Edge.'))};
+  u.onend=()=>{if(player===u)stopVoice()}; u.onerror=next;
+  speechSynthesis.speak(u);
+}
+function stopVoice(){
+  clearTimeout(mouthTimer); window.speechSynthesis?.cancel();
+  if(speaking!==null){if($('status').textContent.endsWith('is about to speak…'))say('');pose('figopp')}
+  player=speaking=null; hearLabels();
+}
+
+function start(topic,side,level=document.querySelector('[name=level]:checked').value,swap=false){
+  d={id:Date.now(),topic,side,level,swap,turns:[]}; say(''); showBuild(false); save(); setDraft(''); hint(''); draw(); open();
+}
+async function open(){
+  log.replaceChildren();
+  const {problem,said}=await rivalReply('Google’s AI is too busy to answer right now. Wait a few seconds, then press Try again.');
+  if(problem===LEFT)return;
+  save(); draw(); say(problem); if(said){speakUp(said);box.focus()}
+}
+async function argue(){
+  if(busy||!talk().length)return;
+  if(!$('build').hidden)return $('built').click();
+  if(listening)await stopListening();
+  const text=box.value.trim(); if(!text){box.focus();return}
+  hint(''); d.turns.push({who:'you',text}); setDraft(''); draw();
+  const {problem,said}=await rivalReply('The reply didn’t come through. Your words are back in the box; press Argue to retry.');
+  if(problem===LEFT)return;
+  if(!said){d.turns.pop();setDraft(text+(box.value?'\n'+box.value:''))}
+  save(); draw(); say(problem); if(said)speakUp(said);
+}
+async function help(){
+  showBuild(false); hint('');
+  const problem=await work('Finding you a way in…',async()=>hint((await api('hint',{draft:box.value})).text),'The hint didn’t come through. Press Give me a hint to try again.');
+  if(problem===LEFT)return;
+  buttons(); say(problem); box.focus();
+}
+async function judge(){
+  hint('');
+  const problem=await work('The judge is adding up your score…',async()=>{const v=await api('verdict');d.turns.push({who:'judge',v});record(v)},'The verdict didn’t come through. Press Judge me to try again.');
+  if(problem===LEFT)return;
+  save(); draw(); say(problem);
+}
+
+$('form').onsubmit=e=>{e.preventDefault();argue()};
+box.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();argue()}};
+box.oninput=()=>setDraft(box.value);
+$('help').onclick=help; $('judge').onclick=judge; $('retry').onclick=open;
+$('voice').checked=!!store.get('voice');
+$('voice').onchange=()=>{
+  store.set('voice',$('voice').checked); if(!$('voice').checked)return stopVoice();
+  const last=d?.turns.findLast(t=>t.who==='opp'); if(last&&!busy)hear(last.text);
+};
+for(const c in CATS){const b=el('button',c,$('cats'));b.type='button';b.ariaPressed='false';b.onclick=()=>{cat=c;drawTopics()}}
+{const b=el('button','Surprise me',$('cats'),'yes');b.type='button';b.id='lucky';b.onclick=()=>{const all=Object.values(CATS).flatMap(c=>c[3]);start(all[Math.random()*all.length|0],Math.random()<.5?'agree':'disagree')}}
+$('fresh').onclick=()=>{
+  const last=d.turns.findLast(t=>t.who==='judge');
+  if(rounds()&&!last&&!confirm('Leave this debate? It hasn’t been judged, so it won’t be saved.'))return;
+  stopVoice(); if(listening)stopListening(); busy=false;
+  if(last&&!d.id)record(last.v); // debates from before scores were saved at judging
+  d=null; showBuild(false); save(); setDraft(''); hint(''); say(''); draw(); scrollTo(0,0);
+};
+for(const b of document.querySelectorAll('[data-side]'))b.onclick=()=>{const t=$('own').value.trim();if(t){$('own').value='';start(t,b.dataset.side)}else $('own').focus()};
+const lv=document.querySelector(`[name=level][value="${store.get('level')}"]`); if(lv)lv.checked=true;
+$('level').onchange=e=>store.set('level',e.target.value);
+for(const s of ['I think ','because ','For example, ','You said that, but ']){
+  const b=el('button',s.trim(),$('starters')); b.type='button';
+  b.onclick=()=>{setDraft(box.value+(box.value&&!/\s$/.test(box.value)?' ':'')+s);box.focus()};
+}
+
+let stopListening=async()=>{};
+const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(Rec){
+  const rec=new Rec(); rec.continuous=rec.interimResults=true; rec.lang=navigator.language; $('mic').hidden=false;
+  let ended=()=>{}, before='';
+  rec.onstart=()=>{listening=true;pose('figyou','talking');$('mic').textContent='Stop listening';$('mic').ariaPressed='true'};
+  rec.onresult=e=>{setDraft(before+(before&&!/\s$/.test(before)?' ':'')+[...e.results].map(r=>r[0].transcript).join('').trim())};
+  rec.onerror=e=>{if(e.error!=='no-speech'&&e.error!=='aborted')say(e.error==='not-allowed'?'The microphone is blocked. Allow it in your browser, or type instead.':'The microphone didn’t work. You can type instead.')};
+  rec.onend=()=>{listening=false;pose('figyou');$('mic').textContent='Speak';$('mic').ariaPressed='false';ended()};
+  stopListening=()=>new Promise(r=>{ended=r;rec.stop()});
+  $('mic').onclick=()=>{if(listening)return rec.stop();stopVoice();pose('figopp');say('');before=box.value;$('voice').checked=true;store.set('voice',true);try{rec.start()}catch{}};
+}
+setDraft(store.get('draft')||'');
+newGame(); draw();
+if(d&&!talk().length)open();
+</script>
+</body>
+</html>
