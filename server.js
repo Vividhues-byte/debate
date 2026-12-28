@@ -5,7 +5,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 // Tried in order: Google often answers "high demand", and each model has its own free limit.
 const FAST = 'gemini-3.5-flash-lite', MODELS = ['gemini-3.8-flash', FAST, 'gemini-3.6-flash'], NEXT_AFTER = 6000;
 const slowUntil = {}; // models that were just beaten go last for a few minutes
-const PAGE = new URL('./index.html', import.meta.url), ENV = new URL('./.env', import.meta.url);
+const PAGE = new URL('./public/index.html', import.meta.url), ENV = new URL('./.env', import.meta.url);
 
 const LANGUAGE = '\nLanguage: reply in the language of the messages marked "you". If those are in English, or there are none, reply in English.';
 const RULES = `You are the user's debate opponent, helping them practise.
@@ -141,28 +141,43 @@ const actions = {
 };
 
 async function readBody(req) {
+  if (process.env.VERCEL) { // Vercel has already read and parsed it; its getter throws on broken JSON
+    try { return req.body; } catch { throw fail(400, 'bad_request'); }
+  }
   let s = '';
   for await (const chunk of req.setEncoding('utf8')) if ((s += chunk).length > 400_000) throw fail(413, 'bad_request');
   try { return JSON.parse(s); } catch { throw fail(400, 'bad_request'); }
 }
 
-// shortcut: no rate limit or login, so it listens on this computer only; add both before putting it online
-export const server = http.createServer(async (req, res) => {
+// shortcut: counted in memory, so each copy Vercel starts keeps its own count; move it to a database if strangers still use up the key
+const PER_HOUR = 60, visits = new Map();
+function checkLimit(req) {
+  if (!process.env.VERCEL) return; // only this computer can reach the local server
+  const ip = String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim(), now = Date.now();
+  if (visits.size > 5000) visits.clear();
+  const recent = (visits.get(ip) ?? []).filter(t => now - t < 3_600_000);
+  if (recent.length >= PER_HOUR) throw fail(429, 'slow_down');
+  visits.set(ip, [...recent, now]);
+}
+
+export async function handler(req, res) {
   const send = (status, type, body) => res.writeHead(status, { 'content-type': type, 'x-content-type-options': 'nosniff' }).end(body);
   try {
     if (req.method === 'GET' && req.url.split('?')[0] === '/') return send(200, 'text/html; charset=utf-8', await readFile(PAGE));
     const art = req.method === 'GET' && req.url.match(/^\/art\/([a-z]+)\.svg$/)?.[1];
-    if (art) return send(200, 'image/svg+xml', await readFile(new URL(`./art/${art}.svg`, import.meta.url)));
-    const name = req.url.match(/^\/api\/(\w+)$/)?.[1];
+    if (art) return send(200, 'image/svg+xml', await readFile(new URL(`./public/art/${art}.svg`, import.meta.url)));
+    const name = req.url.split('?')[0].match(/^\/api\/(\w+)$/)?.[1];
     if (req.method !== 'POST' || !Object.hasOwn(actions, name ?? '')) throw fail(404, 'not_found');
     // a JSON type forces a CORS preflight, so other websites cannot spend the key
     if (!req.headers['content-type']?.startsWith('application/json')) throw fail(415, 'bad_request');
+    checkLimit(req);
     send(200, 'application/json', JSON.stringify(await actions[name](parse(await readBody(req)))));
   } catch (e) {
     if (e.code === 'ENOENT') return send(404, 'text/plain', 'Not found');
     if (!e.status) console.error(e);
     send(e.status ?? 502, 'application/json', JSON.stringify({ code: e.status ? e.code : 'ai_down' }));
   }
-});
+}
 
+export const server = http.createServer(handler);
 if (import.meta.main) server.listen(3000, 'localhost', () => console.log('Open http://localhost:3000'));

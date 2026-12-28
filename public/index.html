@@ -238,11 +238,13 @@ Fun:['chaotic','#ff8cc6','#000',['Cats make better pets than dogs.','Books are b
 'Big ideas':['reflecting','#ffa033','#000',['Humans are naturally good.','We should try to live on Mars.','Free will is an illusion.','Animals should have the same rights as people.','It is better to be feared than loved.','Art matters as much as science.','The world is getting better.','Living forever would be a curse.']]};
 const SKILLS=['logic','evidence','rebuttal','clarity'];
 const total=v=>SKILLS.reduce((n,k)=>n+v.scores[k].score,0);
+const HERE=location.hostname==='localhost';
 const ERRORS={
-  no_key:'The site needs its free Gemini key. Paste it into the .env file, save, then try again.',
-  bad_key:'Google didn’t accept the Gemini key. Check the key in the .env file, then restart the site.',
+  no_key:HERE?'The site needs its free Gemini key. Paste it into the .env file, save, then try again.':'The rival isn’t switched on yet. The site’s owner needs to add the Gemini key in Vercel.',
+  bad_key:HERE?'Google didn’t accept the Gemini key. Check the key in the .env file, then restart the site.':'Google didn’t accept the site’s Gemini key. The owner needs to check it in Vercel.',
+  slow_down:'You’ve argued a lot this hour. Take a break and come back a bit later.',
   busy:'The free Gemini limit has been reached for now. Wait a minute, then try again.',
-  offline:'The site’s server isn’t running. Open start.bat, then try again.'};
+  offline:HERE?'The site’s server isn’t running. Open start.bat, then try again.':'You seem to be offline. Check your internet, then try again.'};
 
 let d=store.get('debate'), busy=false, cat='School', listening=false, settled='';
 const talk=()=>d.turns.filter(t=>t.who!=='judge');

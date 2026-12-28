@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import http from 'node:http';
 import { server, parse, cleanVerdict } from './server.js';
+import vercel from './api/[action].js';
 
 const real = globalThis.fetch, sent = [];
 let answer, down = [], silent = '';
@@ -59,4 +61,21 @@ test('the judge never sees a message the user could not answer yet', async () =>
   const [status] = await call('verdict', { ...base, turns: [{ who: 'opp', text: 'a' }, { who: 'you', text: 'b' }, { who: 'opp', text: 'UNANSWERED' }] });
   assert.equal(status, 200);
   assert.ok(!JSON.stringify(sent.at(-1).contents).includes('UNANSWERED'));
+});
+test('it works the way Vercel runs it, with an hourly limit per visitor', async () => {
+  process.env.VERCEL = '1'; answer = { reply: 'Hello from Vercel.', used: [] };
+  const host = http.createServer(async (req, res) => { // Vercel hands over a request whose body is already read
+    let raw = ''; for await (const c of req) raw += c;
+    Object.defineProperty(req, 'body', { get: () => JSON.parse(raw) });
+    vercel(req, res);
+  });
+  await new Promise(r => host.listen(0, 'localhost', r));
+  const post = (body, ip = '1.1.1.1') => real(`http://localhost:${host.address().port}/api/reply?action=reply`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': ip }, body });
+  try {
+    assert.equal((await (await post(JSON.stringify(base))).json()).text, 'Hello from Vercel.');
+    assert.equal((await post('{broken')).status, 400);
+    let last; for (let i = 0; i < 60; i++) last = await post(JSON.stringify(base));
+    assert.deepEqual([last.status, await last.json()], [429, { code: 'slow_down' }]);
+    assert.equal((await post(JSON.stringify(base), '2.2.2.2')).status, 200);
+  } finally { delete process.env.VERCEL; host.close(); }
 });

@@ -19,12 +19,18 @@ Debate practice for people who have never debated. Pick a topic and a side, and 
 
 On other systems, run `npm start` and open http://localhost:3000. Run the tests with `npm test`.
 
+## Put it online with Vercel
+
+1. Import this repository in Vercel.
+2. In the project's settings, add an environment variable called `GEMINI_API_KEY` with your key as the value.
+3. Redeploy, because new variables only apply to new deployments.
+
 ## Good to know
 
 - Never share or upload your `.env` file. Git is set to ignore it.
 - On Gemini's free plan, Google can use what you type to improve its products, so leave out personal details.
 - Replies can include facts from Wikipedia, with a link to the page.
-- The server has no login or rate limit, so it only listens on your own computer. Add both before putting it online.
+- Online, each visitor gets about 60 requests an hour. There is no login, so anyone with the link shares your free Gemini limit.
 
 ## Credits
 
