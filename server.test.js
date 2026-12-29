@@ -11,7 +11,6 @@ const gemini = text => Response.json({ candidates: [{ content: { parts: [{ text 
 globalThis.fetch = async (url, o) => {
   if (String(url).includes('wikipedia')) return Response.json({ query: { pages: { 1: { title: 'A', fullurl: 'https://a', extract: 'x' }, 2: { title: 'B', fullurl: 'https://b', extract: 'y' } } } });
   const body = JSON.parse(o.body), model = String(url).match(/models\/(.+):/)[1];
-  if (body.system_instruction.parts[0].text.includes('keywords')) return gemini('homework');
   sent.push(body);
   if (model === silent) return new Promise((_, no) => o.signal.addEventListener('abort', () => no(o.signal.reason)));
   if (down.includes(model)) return new Response('high demand', { status: 503 });
@@ -44,14 +43,14 @@ test('bad input and bad scores are refused', () => {
   assert.throws(() => cleanVerdict({ scores: { logic: { score: 11 } } }));
 });
 test('a busy model hands over to the next one', async () => {
-  answer = { reply: 'Still here.', used: [] }; down = ['gemini-3.8-flash', 'gemini-3.6-flash'];
+  answer = { reply: 'Still here.', used: [] }; down = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
   assert.deepEqual(await call('reply', base), [200, { text: 'Still here.', sources: [] }]);
-  down.push('gemini-3.5-flash-lite');
+  down.push('gemma-4-31b-it', 'gemini-3.8-flash', 'gemini-3.6-flash');
   assert.deepEqual(await call('reply', base), [502, { code: 'ai_down' }]);
   down = [];
 });
 test('a silent model does not hold up the reply', async () => {
-  answer = { reply: 'Second in line.', used: [] }; silent = 'gemini-3.5-flash-lite'; // it won the last test, so it goes first
+  answer = { reply: 'Second in line.', used: [] }; silent = 'gemma-4-31b-it'; // it won an earlier test, so it goes first
   assert.equal((await call('reply', base))[1].text, 'Second in line.');
   silent = '';
 });
